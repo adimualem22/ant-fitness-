@@ -1,0 +1,34 @@
+name: AntFit reminders
+# שולח תזכורות AntFit לטלפונים מחוברים גם כשהאפליקציה סגורה: כל שעתיים מ-08:00 עד 22:00 (שעון ישראל).
+# הריצה כל שעה עגולה (UTC); הסקריפט שולח רק כשהשעה בישראל היא אחת משעות התזכורת, כך שזה עובד בשעון חורף וקיץ.
+# בדיקה: Actions > AntFit reminders > Run workflow שולח מיד התראת ניסיון.
+on:
+  schedule:
+    - cron: '0 5-20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send reminders
+        run: node push/send.mjs
+        env:
+          FORCE_SLOT: ${{ github.event_name == 'workflow_dispatch' && 't' || '' }}
+          PUSH_SUB_1: ${{ secrets.PUSH_SUB_1 }}
+          PUSH_SUB_2: ${{ secrets.PUSH_SUB_2 }}
+          PUSH_SUB_3: ${{ secrets.PUSH_SUB_3 }}
+          PUSH_SUB_4: ${{ secrets.PUSH_SUB_4 }}
+          PUSH_SUB_5: ${{ secrets.PUSH_SUB_5 }}
+      # GitHub עוצר תזמונים אחרי 60 יום בלי שינויים במאגר; זה מנסה להשאיר אותו פעיל.
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reminders.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
