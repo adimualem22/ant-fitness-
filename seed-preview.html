@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><title>seed</title><script>
+// קובץ בדיקה זמני בלבד (לא בגרסה החיה): יוצר פרופיל דמו בדפדפן הבדיקה ועובר לאפליקציה
+const d=new Date().toLocaleDateString('sv'),y=new Date(Date.now()-864e5).toLocaleDateString('sv');
+const A=(k,p,c,f)=>({kcal:k,p:p,c:c,f:f});
+localStorage.setItem('antfit_g',JSON.stringify({users:[{id:'t1',name:'עדי',av:2}],cur:'t1'}));
+localStorage.setItem('antfit_u_t1',JSON.stringify({grains:420,tasks:{},water:{[d]:5},wb:{},hist:[],prog:{},coffee:{[d]:1},w:{start:84,cur:81.5,goal:76,log:[{d:y,w:82},{d,w:81.5}]},chat:[],meals:{[d]:{b:1,l:1},[y]:{d:1}},ns:{},lastW:0,undo:[],
+ pf:{name:'עדי',sex:'m',age:38,h:178,act:1,wg:10,sg:9000},
+ fd:{[y]:{d:[{ts:Date.now()-864e5,at:'20:10',t:'שקשוקה עם לחם',a:A(620,30,50,28)}]},[d]:{b:[{ts:Date.now(),at:'08:15',t:'יוגורט עם גרנולה',a:A(320,18,40,9)}],l:[{ts:Date.now(),at:'13:30',t:'חזה עוף, אורז וסלט',a:A(640,45,60,18)}]}},
+ st:{[d]:{n:6200,k:280,g:9000,m:0,inc:0}},fb:{},pen:{},lg:{[d]:{p:35}},jd:y,au:y}));
+location.replace('index.html');
+</script>
