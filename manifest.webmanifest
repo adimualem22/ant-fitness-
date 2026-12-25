@@ -1,26 +1,27 @@
 {
-  "name": "Ant Fitness - אנט פיטנס",
+  "name": "AntFit – הנמלה",
   "short_name": "AntFit",
+  "description": "מעקב כושר ותזונה בעברית: מים, ארוחות, צעדים, אימונים וגרגרים",
+  "id": "./",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F4F6F9",
-  "theme_color": "#F4F6F9",
+  "background_color": "#FBF6EE",
+  "theme_color": "#FBF6EE",
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "he",
+  "categories": ["health", "fitness", "lifestyle"],
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "כוס מים", "short_name": "+ מים", "url": "./?do=water", "icons": [{ "src": "img/sc-water.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "רשום ארוחה", "short_name": "ארוחה", "url": "./?do=meal", "icons": [{ "src": "img/sc-meal.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "עדכן צעדים", "short_name": "צעדים", "url": "./?do=steps", "icons": [{ "src": "img/sc-steps.png", "sizes": "96x96", "type": "image/png" }] }
   ],
   "scope": "./"
 }

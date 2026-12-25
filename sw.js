@@ -21,4 +21,4 @@ function antMsg(slot,s){
   if(!f||(on('miss')&&(!(s.n>0)||s.w<s.tg*.5)))return['חצות מתקרבת','⏳ עוד מעט חצות: בלי צעדים ייגרע -30 🌾, ומים מתחת ל-50% מהיעד ייגרעו -20 🌾. עדכן עכשיו!'];
   return['כל הכבוד 🎉','סגרת יום מלא. לילה טוב!']}
 self.addEventListener('push',e=>{let p={};try{p=e.data?e.data.json():{}}catch(_){}
-  e.waitUntil(antState().then(s=>{if(s&&s.nm==='off')return;const t=antMsg(p.slot,s);if(!t)return;const q=!!s&&s.nm==='silent',o={body:t[1],tag:'antfit-push',renotify:true,lang:'he',dir:'rtl',silent:q};if(!q)o.vibrate=[200,100,200];return self.registration.showNotification('🐜 '+t[0],o)}))});
+  e.waitUntil(antState().then(s=>{if(s&&s.nm==='off')return;const t=antMsg(p.slot,s);if(!t)return;const q=!!s&&s.nm==='silent',o={body:t[1],tag:'antfit-push',renotify:true,lang:'he',dir:'rtl',silent:q,icon:'icon-192.png',badge:'img/badge-96.png'};if(!q)o.vibrate=[200,100,200];return self.registration.showNotification('🐜 '+t[0],o)}))});
