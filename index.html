@@ -1213,13 +1213,13 @@ const bedT=()=>(S&&S.pf&&S.pf.bed)||'23:00';
 const eatsOf=d=>dayFood(d).filter(x=>!x.e.cof);
 function drawEat(){const el=$('eatCard');if(!el||!S)return;const d=aday();
   if(d!==day()||!S.pf){el.classList.add('hidden');return}el.classList.remove('hidden');
-  const now=new Date();let nm=now.getHours()*60+now.getMinutes();let bed=hm2m(bedT());if(bed<300)bed+=1440;if(nm<240)nm+=1440;
+  const now=new Date();let nm=now.getHours()*60+now.getMinutes();let bed=hm2m(bedT());if(bed<300)bed+=1440;if(nm<300)nm+=1440;
   const close=bed-180,L=eatsOf(d),last=L[L.length-1],first=L[0];
   let pill,main,startM=first?hm2m(first.t):Math.min(7*60,close-60);
   if(nm<close)pill='<span class="epill op">המטבח פתוח עוד '+durTxt(close-nm)+'</span>';
   else if(nm<bed)pill='<span class="epill cl">'+ic('moon')+'המטבח נסגר · רק מים ותה</span>';
   else pill='<span class="epill zz">'+ic('moon')+'זמן לישון</span>';
-  main=last?'אכלת לאחרונה ב-<b class="num ltr">'+esc(last.t)+'</b> · לפני <b class="num">'+durTxt(nm-hm2m(last.t))+'</b>':'עוד לא רשמת אכילה היום';
+  const ago=last?nm-hm2m(last.t):-1;main=last?'אכלת לאחרונה ב-<b class="num ltr">'+esc(last.t)+'</b>'+(ago>0?' · לפני <b class="num">'+durTxt(ago)+'</b>':''):'עוד לא רשמת אכילה היום';
   const pct=Math.max(0,Math.min(100,Math.round((nm-startM)/Math.max(1,close-startM)*100)));
   let fast='';const Y=eatsOf(addD(d,-1)),yl=Y[Y.length-1];
   if(yl&&first){const f=1440-hm2m(yl.t)+hm2m(first.t);if(f>=240&&f<1440)fast='<div class="sub mt-2">🌙 צום הלילה האחרון: <b class="num">'+durTxt(f)+'</b>'+(f>=720?' – מעולה!':'')+'</div>'}
